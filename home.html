@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aplikasi Download Video TikTok dan YouTube MP3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    #container {
+      width: 80%;
+      margin: 40px auto;
+      text-align: center;
+    }
+    #foto {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <img id="foto" src="https://files.catbox.moe/g46vrw.jpg" alt="Foto">
+    <h1>Download Video TikTok dan YouTube MP3</h1>
+    <input type="text" id="url" placeholder="Masukkan URL video TikTok atau YouTube">
+    <button onclick="downloadMedia()">Download</button>
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    async function downloadMedia() {
+      const url = document.getElementById('url').value;
+      const hasilDiv = document.getElementById('hasil');
+
+      if (url.includes('tiktok')) {
+        const apiUrl = `https:                                         
+        try {
+          const response = await fetch(apiUrl);
+          const data = await response.json();
+          if (data.token) {
+            const downloadUrl = `https://tikmate.app/download/${data.token}/${data.id}.mp4`;
+            hasilDiv.innerHTML = `
+              <video width="400" controls>
+                <source src="${downloadUrl}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a href="${downloadUrl}" download>
+                <button>Download MP4</button>
+              </a>
+            `;
+          } else {
+            hasilDiv.innerHTML = 'Gagal mendapatkan URL download';
+          }
+        } catch (error) {
+          console.error(error);
+          hasilDiv.innerHTML = 'Terjadi kesalahan';
+        }
+      } else if (url.includes('youtube')) {
+        // Menggunakan API lain untuk download YouTube MP3
+        const apiUrl = `https:                                           
+        try {
+          const response = await fetch(apiUrl);
+          const data = await response.json();
+          if (data.status === 'success') {
+            hasilDiv.innerHTML = `
+              <a href="${data.download_url}" download>
+                <button>Download MP3</button>
+              </a>
+            `;
+          } else {
+            hasilDiv.innerHTML = 'Gagal mendapatkan URL download';
+          }
+        } catch (error) {
+          console.error(error);
+          hasilDiv.innerHTML = 'Terjadi kesalahan';
+        }
+      } else {
+        hasilDiv.innerHTML = 'URL tidak didukung';
+      }
+    }
+  </script>
+</body>
+  </html>
+  
